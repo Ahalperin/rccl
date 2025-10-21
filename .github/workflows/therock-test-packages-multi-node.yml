@@ -42,7 +42,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: "ROCm/TheRock"
-          ref: c85b576010b3c6caf0b2c38fe56d8f26de066e03
+          ref: 1bc2757d6cc4545d0c06879946afbda9b47c4aa0
 
       - name: Run setup test environment workflow
         uses: './.github/actions/setup_test_environment'
