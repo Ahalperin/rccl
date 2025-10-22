@@ -83,6 +83,7 @@ jobs:
         if: always()
         working-directory: ${{ github.workspace }}
         run: |
+          export PYTHONPATH="${PYTHONPATH}:${{ github.workspace }}/build_tools"
           python3 build_tools/github_actions/upload_test_report_script.py \
             --run-id "${{ github.run_id }}" \
             --amdgpu-family "${{ inputs.amdgpu_families }}" \
