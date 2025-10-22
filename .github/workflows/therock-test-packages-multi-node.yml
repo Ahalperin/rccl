@@ -83,7 +83,7 @@ jobs:
         if: always()
         working-directory: ${{ github.workspace }}
         run: |
-          python3 build_tools/github_actions/test_reporting_script.py \
+          python3 build_tools/github_actions/upload_test_report_script.py \
             --run-id "${{ github.run_id }}" \
             --amdgpu-family "${{ inputs.amdgpu_families }}" \
             --report-path "/home/arravikum/cvs/test_reports" \
