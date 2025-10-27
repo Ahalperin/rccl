@@ -3,6 +3,9 @@ name: TheRock Test Packages multi-node
 on:
   workflow_call:
     inputs:
+      artifact_group:
+        description: "The artifact group to build (ex: gfx94X-dcgpu, gfx101X-dgpu, gfx1151, gfx120X-all)"
+        type: string
       amdgpu_families:
         type: string
       test_runs_on:
@@ -11,6 +14,9 @@ on:
         type: string
   workflow_dispatch:
     inputs:
+      artifact_group:
+        description: "The artifact group to build (ex: gfx94X-dcgpu, gfx101X-dgpu, gfx1151, gfx120X-all)"
+        type: string
       amdgpu_families:
         type: string
       test_runs_on:
@@ -49,6 +55,7 @@ jobs:
         with:
           ARTIFACT_RUN_ID: ${{ env.ARTIFACT_RUN_ID }}
           AMDGPU_FAMILIES: ${{ inputs.amdgpu_families }}
+          ARTIFACT_GROUP: ${{ inputs.artifact_group }}
           OUTPUT_ARTIFACTS_DIR: ${{ env.OUTPUT_ARTIFACTS_DIR }}
           VENV_DIR: ${{ env.VENV_DIR }}
           FETCH_ARTIFACT_ARGS: "--rccl"
