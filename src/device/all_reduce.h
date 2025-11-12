@@ -382,7 +382,7 @@ namespace {
     } else { // LL & LL128
       // Receiving from up to 3 sources is more compute intensive than sending
       // to 3 dests. Use 70% for reduce and 30% for bcast.
-      nthreadsSplit = (nthreads*7/(10*WARP_SIZE))*WARP_SIZE;
+      nthreadsSplit = 3*WARP_SIZE;
     }
 
 #if defined(ENABLE_NPKIT)
